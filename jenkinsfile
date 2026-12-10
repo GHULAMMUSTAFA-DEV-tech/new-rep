@@ -1,0 +1,37 @@
+pipeline {
+    agent any
+    stages {
+        stage('checkout') {
+            steps {
+                checkout scm
+            }
+        }
+         stage('Build') {
+            steps {
+                sh 'docker build -t mywebsite:v3 .'
+            }
+        }
+         stage('stop container') {
+            steps {
+                sh 'docker stop mywebsite:v3 || true'
+                sh 'docker rm mywesbite:v3 || true'
+            }
+        }
+         stage('container run') {
+            steps {
+                sh '''
+                    docker run -d \
+                    --name mywebsite:v3 \
+                    -p 8086:80 mywebsite \
+                    --restart unless-stopped \
+                '''
+            }
+        }
+         stage('verife container') {
+            steps {
+                sh 'docker images'
+                sh 'docker ps'
+            }
+        }
+    }
+} 
