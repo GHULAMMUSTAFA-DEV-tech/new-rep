@@ -14,7 +14,7 @@ pipeline {
          stage('stop container') {
             steps {
                 sh 'docker stop mywebsite || true'
-                sh 'docker rm mywesbite || true'
+                sh 'docker rm mywebsite || true'
             }
         }
          stage('container run') {
@@ -22,8 +22,9 @@ pipeline {
                 sh '''
                     docker run -d \
                     --name mywebsite \
-                    -p 8086:80 mywebsite:v3 \
+                    -p 8086:80  \
                     --restart unless-stopped \
+                    mywebsite:v3
                 '''
             }
         }
