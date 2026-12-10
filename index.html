@@ -1,320 +1,266 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DevOps Engineer | Portfolio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweet Scoops | Ice Cream</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
 
-        body {
-            background: #f5f8ff;
-            color: #172554;
-        }
+body {
+    background: #fffaf5;
+    color: #392b35;
+}
 
-        header {
-            background: #0f172a;
-            padding: 22px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+}
 
-        .logo {
-            color: #38bdf8;
-            font-size: 25px;
-            font-weight: bold;
-        }
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    color: #ed6595;
+}
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 25px;
-        }
+nav a {
+    text-decoration: none;
+    color: #392b35;
+    margin-left: 28px;
+    font-weight: 600;
+}
 
-        nav a:hover {
-            color: #38bdf8;
-        }
+.hero {
+    min-height: 580px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 60px 10%;
+    background: linear-gradient(120deg, #ffe5ed, #fff2d9);
+}
 
-        .hero {
-            min-height: 500px;
-            display: flex;
-            align-items: center;
-            padding: 70px 8%;
-            background: linear-gradient(120deg, #0f172a, #1e40af);
-            color: white;
-        }
+.hero-text {
+    max-width: 520px;
+}
 
-        .hero-content {
-            max-width: 700px;
-        }
+.hero-text h1 {
+    font-size: 65px;
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
 
-        .hero h1 {
-            font-size: 52px;
-            margin-bottom: 20px;
-        }
+.hero-text h1 span {
+    color: #ed6595;
+}
 
-        .hero h1 span {
-            color: #38bdf8;
-        }
+.hero-text p {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
 
-        .hero p {
-            font-size: 18px;
-            line-height: 1.8;
-            color: #dbeafe;
-            margin-bottom: 30px;
-        }
+.btn {
+    display: inline-block;
+    background: #ed6595;
+    color: white;
+    padding: 15px 32px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+}
 
-        .btn {
-            display: inline-block;
-            background: #38bdf8;
-            color: #0f172a;
-            padding: 14px 28px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: bold;
-        }
+.hero-img {
+    font-size: 220px;
+    animation: float 3s ease-in-out infinite;
+}
 
-        section {
-            padding: 75px 8%;
-        }
+@keyframes float {
+    50% { transform: translateY(-20px); }
+}
 
-        .section-title {
-            text-align: center;
-            font-size: 35px;
-            margin-bottom: 40px;
-        }
+.section {
+    padding: 80px 8%;
+    text-align: center;
+}
 
-        .about {
-            text-align: center;
-            max-width: 850px;
-            margin: auto;
-            line-height: 1.9;
-            font-size: 17px;
-        }
+.section h2 {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
 
-        .skills-container,
-        .projects-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 25px;
-        }
+.subtitle {
+    color: #777;
+    margin-bottom: 40px;
+}
 
-        .card {
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 5px 20px #00000010;
-            transition: 0.3s;
-        }
+.products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
 
-        .card:hover {
-            transform: translateY(-8px);
-        }
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 8px 30px #00000010;
+    transition: 0.3s;
+}
 
-        .card h3 {
-            color: #2563eb;
-            margin-bottom: 15px;
-        }
+.card:hover {
+    transform: translateY(-10px);
+}
 
-        .card p {
-            line-height: 1.7;
-            color: #475569;
-        }
+.ice {
+    font-size: 100px;
+    margin-bottom: 15px;
+}
 
-        .pipeline {
-            background: #eaf2ff;
-        }
+.card h3 {
+    font-size: 23px;
+    margin-bottom: 10px;
+}
 
-        .pipeline-flow {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
+.price {
+    color: #ed6595;
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 15px;
+}
 
-        .pipeline-flow span {
-            background: #1e40af;
-            color: white;
-            padding: 18px 25px;
-            border-radius: 8px;
-            font-weight: bold;
-        }
+.offer {
+    background: #ed6595;
+    color: white;
+    padding: 65px 20px;
+    text-align: center;
+}
 
-        .contact {
-            text-align: center;
-            background: #0f172a;
-            color: white;
-        }
+.offer h2 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
 
-        .contact p {
-            margin: 15px 0 25px;
-        }
+.offer p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
 
-        footer {
-            background: #020617;
-            color: #94a3b8;
-            text-align: center;
-            padding: 20px;
-        }
+.offer .btn {
+    background: white;
+    color: #ed6595;
+}
 
-        @media(max-width: 600px) {
-            header {
-                flex-direction: column;
-                gap: 20px;
-            }
+footer {
+    background: #30232c;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
 
-            nav a {
-                margin: 8px;
-                display: inline-block;
-            }
+@media(max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
 
-            .hero h1 {
-                font-size: 36px;
-            }
-        }
-    </style>
+    nav a {
+        margin: 8px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-text h1 {
+        font-size: 43px;
+    }
+
+    .hero-img {
+        font-size: 140px;
+    }
+
+    .products {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
 </head>
 
 <body>
 
 <header>
-    <div class="logo">DevOps Engineer</div>
-
+    <div class="logo">🍦 Sweet Scoops</div>
     <nav>
         <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
+        <a href="#flavors">Flavors</a>
+        <a href="#offers">Offers</a>
     </nav>
 </header>
 
 <section class="hero" id="home">
-    <div class="hero-content">
-        <h1>Hello, I'm <span>Ghulam Mustafa</span></h1>
-
-        <h2>DevOps Engineer | Cloud Enthusiast</h2>
-
+    <div class="hero-text">
+        <h1>Life is Better with <span>Ice Cream!</span></h1>
         <p>
-            Passionate about Linux, Docker, Jenkins, AWS and
-            CI/CD automation. Building reliable infrastructure
-            and automating software deployment.
+            Discover happiness in every scoop.
+            Fresh ingredients, delicious flavors
+            and unforgettable moments.
         </p>
-
-        <a href="#projects" class="btn">Explore My Projects</a>
+        <a href="#flavors" class="btn">Explore Flavors →</a>
     </div>
+
+    <div class="hero-img">🍨</div>
 </section>
 
-<section id="about">
-    <h2 class="section-title">About Me</h2>
+<section class="section" id="flavors">
+    <h2>Our Delicious Flavors</h2>
+    <p class="subtitle">Made with love, served with happiness.</p>
 
-    <div class="about">
-        <p>
-            I am learning and practicing DevOps engineering
-            through hands-on projects. My focus is on automation,
-            containerization, CI/CD pipelines, cloud infrastructure
-            and application deployment.
-        </p>
-    </div>
-</section>
-
-<section id="skills">
-    <h2 class="section-title">Technical Skills</h2>
-
-    <div class="skills-container">
+    <div class="products">
 
         <div class="card">
-            <h3>🐧 Linux</h3>
-            <p>Linux administration, shell commands and system management.</p>
+            <div class="ice">🍓</div>
+            <h3>Strawberry Dream</h3>
+            <p>Fresh and creamy strawberry flavor.</p>
+            <div class="price">$4.99</div>
         </div>
 
         <div class="card">
-            <h3>🐳 Docker</h3>
-            <p>Docker images, containers, Dockerfile and Compose.</p>
+            <div class="ice">🍫</div>
+            <h3>Chocolate Heaven</h3>
+            <p>Rich chocolate for chocolate lovers.</p>
+            <div class="price">$5.99</div>
         </div>
 
         <div class="card">
-            <h3>⚙️ Jenkins</h3>
-            <p>CI/CD pipelines, automation and build management.</p>
-        </div>
-
-        <div class="card">
-            <h3>🔧 Git & GitHub</h3>
-            <p>Version control, repositories and source code management.</p>
-        </div>
-
-        <div class="card">
-            <h3>☁️ AWS</h3>
-            <p>EC2, S3, IAM and cloud infrastructure fundamentals.</p>
-        </div>
-
-        <div class="card">
-            <h3>🔐 DevSecOps</h3>
-            <p>Container security scanning and vulnerability detection using Trivy.</p>
+            <div class="ice">🍦</div>
+            <h3>Vanilla Classic</h3>
+            <p>Classic creamy vanilla happiness.</p>
+            <div class="price">$3.99</div>
         </div>
 
     </div>
 </section>
 
-<section class="pipeline">
-    <h2 class="section-title">My CI/CD Workflow</h2>
-
-    <div class="pipeline-flow">
-        <span>GitHub</span>
-        <span>→ Jenkins</span>
-        <span>→ Build</span>
-        <span>→ Test</span>
-        <span>→ Trivy Scan</span>
-        <span>→ Docker</span>
-        <span>→ AWS EC2</span>
-    </div>
-</section>
-
-<section id="projects">
-    <h2 class="section-title">My Projects</h2>
-
-    <div class="projects-container">
-
-        <div class="card">
-            <h3>CI/CD Pipeline</h3>
-            <p>Automated application build and deployment using Jenkins and GitHub.</p>
-        </div>
-
-        <div class="card">
-            <h3>Docker Application</h3>
-            <p>Containerized a web application using Docker and Docker Compose.</p>
-        </div>
-
-        <div class="card">
-            <h3>DevSecOps Project</h3>
-            <p>Integrated Trivy vulnerability scanning into a CI/CD workflow.</p>
-        </div>
-
-    </div>
-</section>
-
-<section class="contact" id="contact">
-    <h2 class="section-title">Let's Connect</h2>
-
-    <p>Interested in DevOps, Cloud and Automation opportunities.</p>
-
-    <a href="https://github.com/" class="btn" target="_blank">
-        GitHub Profile
-    </a>
+<section class="offer" id="offers">
+    <h2>Sweet Deal! 🎉</h2>
+    <p>Get 20% OFF on your first order!</p>
+    <a href="mailto:hello@sweetscoops.com" class="btn">Order Now</a>
 </section>
 
 <footer>
-    <p>© 2026 Ghulam Mustafa | DevOps Portfolio</p>
+    <h3>🍦 Sweet Scoops</h3>
+    <p>Made with love. Served with happiness.</p>
+    <p>© 2026 Sweet Scoops. All Rights Reserved.</p>
 </footer>
 
 </body>
 </html>
-```
