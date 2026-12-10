@@ -17,14 +17,19 @@ pipeline {
                 sh 'docker rm  mywebsite || true'
             }
         }
-        stage('docker run container'){
-            steps {
-                sh 'docker run -d \
-                --name myesbite \
-                -p 8084:80 \
-                --restart unless-stopped'
-            }
-        }
+        ```groovy
+    stage('docker run container') {
+    steps {
+        sh '''
+            docker run -d \
+            --name mywebsite \
+            -p 8084:80 \
+            --restart unless-stopped \
+            mywebsite:v2
+        '''
+    }
+}
+```
         stage('verify container'){
             steps {
                 sh 'docker ps'
