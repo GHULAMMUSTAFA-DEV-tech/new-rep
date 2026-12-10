@@ -11,7 +11,7 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                sh 'docker build -t mywebsite:v2 .'
+                sh 'docker build -t mywebsite:v3 .'
             }
         }
 
@@ -29,7 +29,7 @@ pipeline {
                     --name mywebsite \
                     -p 8084:80 \
                     --restart unless-stopped \
-                    mywebsite:v2
+                    mywebsite:v3
                 '''
             }
         }
